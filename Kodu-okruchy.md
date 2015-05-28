@@ -29,7 +29,7 @@ Wasze dane eeg dla aktywnego datasetu są przechowywane przez EEGlaba w zmiennej
 ```matlab
 erpy = mean(EEG.data, 3);
 ```
-Ok, fajnie, brzmi profesjonalnie, ale co jeżeli chcemy wyświetlić teraz sygnał dla konkretnej elektrody? Wtedy trzeba zaadresować macierz `erpy`, którą otrzymaliśmy w poprzednim kroku. Musimy wtedy wiedzieć, która jest w kolejności wszystkich elektrod ta interesująca nas elektroda. W systemie EGI jest to dosyć proste (pod warunkiem, że mamy w sygnale wszystkie elektrody), elektroda `E5` jest piąta a `E42` czterdziesta druga. Dla elektrody `E5` wyświetlamy ERPa tak:
+Ok, fajnie, brzmi profesjonalnie (i pewnie niezbyt zrozumiale), ale co jeżeli chcemy wyświetlić teraz sygnał dla konkretnej elektrody? Wtedy trzeba zaadresować macierz `erpy`, którą otrzymaliśmy w poprzednim kroku. Musimy wtedy wiedzieć, która jest w kolejności wszystkich elektrod ta interesująca nas elektroda. W systemie EGI jest to dosyć proste (pod warunkiem, że mamy w sygnale wszystkie elektrody), elektroda `E5` jest piąta a `E42` czterdziesta druga. Dla elektrody `E5` wyświetlamy ERPa tak:
 ```matlab
 plot(erpy(5,:));
 ```
@@ -40,7 +40,7 @@ Gdybyśmy jednak chcieli policzyć ERPa dla konkretnego warunku, na konkretnej e
 ```matlab
 erpy = erpy_daj(EEG, 'E23', 'faces_0');
 ```
-WOW, jakie to proste i fajne! Od teraz ERPy są moją pasją! :hamster: :hammer: :hamburger:
+WOW, jakie to proste i fajne! Od teraz ERPy są moją pasją! :hamster: :hammer: :hamburger:  
 Następnie erpy wyświetlamy tak:
 ```matlab
 plot(erpy);
