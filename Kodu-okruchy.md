@@ -18,6 +18,15 @@ Następnie skorzystajmy z funkcji `plot` aby wyświetlić wartości wektora jako
 ```matlab
 plot(wektor);
 ```
+Funkcja `plot` obsługuje wiele różnych opcji (chociażby kolor, czy grubość linii) - pełną dokumentację (tej i dowolnej innej funkcji) możemy zobaczyć pisząc:
+```matlab
+help plot
+```
+co wypisuje nam tekst dokumentacji w command window. Możemy też napisać:
+```matlab
+doc plot
+```
+co otworzy dokumnetację w odzielnym oknie jako html.
 
 W następnych krokach użyjemy funkcji `mean` oraz `plot` aby policzyć i narysować potencjał wywołany dla wybranej elektrody.
 
@@ -50,3 +59,9 @@ Zauważcie, że na osi x mamy numer próbki czasowej, a nie czas. Funkcja `plot`
 plot(EEG.times, erp);
 ```
 Czad, nie? :smile: 
+
+### Widmo nie takie straszne
+1. co i jak w interfejsie
+2. funkcja `pop_spectopo`
+3. co nam zwraca `pop_spectopo`
+4. rysujemy widma, kredki każdy ma
