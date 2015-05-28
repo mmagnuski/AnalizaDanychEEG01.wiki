@@ -19,3 +19,29 @@ Następnie skorzystajmy z funkcji `plot` aby wyświetlić wartości wektora jako
 plot(wektor);
 ```
 
+W następnych krokach użyjemy funkcji `mean` oraz `plot` aby policzyć i narysować potencjał wywołany dla wybranej elektrody.
+
+### Wywoływanie ERPów
+Interfejs graficzny EEGlab'a jest świetny do preprocessingu i szybkiego eksplorowania danych, nie jest jednak dobry do analizy. Aby przeprowadzić porządną analizę potrzebujemy zajrzeć pod maskę interfejsu graficznego i skorzystać z komend tekstowych.  
+Event Related Potential (ERP) to dumna nazwa dla dosyć prostej analizy - uśrednienia powtórzeń tak aby otrzymać dla każdej elektrody zmiany w czasie średniej wartości napięcia. Nauczymy się liczyć ERPy na dwa sposoby: trudniejszy (za pomocą funkcji `mean`) oraz prostszy (za pomocą funkcji `erpy_daj`, którą napisałem dla was :rat: ).
+##### ERPy funkcją `mean`
+Wasze dane eeg dla aktywnego datasetu są przechowywane przez EEGlaba w zmiennej `EEG`. `EEG` przechowuje dużo różnych informacji takich jak próbkowanie sygnału (`EEG.srate`) czy liczba kanałów (`EEG.nbchan`). Sam sygnał jest przechowywany w `EEG.data` jako trójwymiarowa macierz (elektrody na czas na epoki), możemy więc policzyć średnią po trzecim wymiarze macierzy (tzn. uśrednić trzeci wymiar) i uzyskać tym samym dla każdej elektrody ERPa (macierz elektrody na czas):
+```matlab
+erpy = mean(EEG.data, 3);
+```
+Ok, fajnie, brzmi profesjonalnie, ale co jeżeli chcemy wyświetlić teraz sygnał dla konkretnej elektrody? Wtedy trzeba zaadresować macierz `erpy`, którą otrzymaliśmy w poprzednim kroku. Musimy wtedy wiedzieć, która jest w kolejności wszystkich elektrod ta interesująca nas elektroda. W systemie EGI jest to dosyć proste (pod warunkiem, że mamy w sygnale wszystkie elektrody), elektroda `E5` jest piąta a `E42` czterdziesta druga. Dla elektrody `E5` wyświetlamy ERPa tak:
+```matlab
+plot(erpy(5,:));
+```
+Gdybyśmy jednak chcieli policzyć ERPa dla konkretnego warunku, na konkretnej elektrodzie - sprawa robi się jeszcze trudniejsza... Tu przychodzi nam z pomocą `erpy_daj`!
+
+##### Po prostu `erpy_daj`
+`erpy_daj` ułatwia życie studenta neurokognitywistyki (innych kierunków też!) pozwalając policzyć erpa wygodnie i rach ciach. Np. aby otrzymać ERPa dla elektrody `E23`, dla warunku `faces_0` piszemy (pamiętaj, że `erpy_daj` musi być dodane do ścieżki matlaba!):
+```matlab
+erpy = erpy_daj(EEG, 'E23', 'faces_0');
+```
+WOW, jakie to proste i fajne! Od teraz ERPy są moją pasją! :hamster: :hammer: :hamburger:
+Następnie erpy wyświetlamy tak:
+```matlab
+plot(erpy);
+```
