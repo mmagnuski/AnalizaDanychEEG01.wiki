@@ -1,10 +1,10 @@
 ### Co to są funkcje?
-Funkcje to procedury, które przyjmują pewne argumenty wejściowe (*input*), coś z nimi robią i coś nam zwracają. Funkcje w matlabie używamy pisząc w command window coś w stylu:
+Funkcje to procedury, które przyjmują pewne argumenty wejściowe (*input*), coś z nimi robią i coś nam zwracają (*output*). Funkcje w matlabie używamy pisząc w command window coś w stylu:
 ```matlab
 output = funkcja(input);
 ```
 
-Przykładem funkcji jest średnia (ang. *mean*). Średniej używamy na liście wartości liczbowych (wektorze) aby otrzymać średnią liczb. Spróbujcie:
+Przykładem funkcji jest średnia (ang. *mean*). Funkcji `mean` używamy na liście wartości liczbowych (wektorze) aby otrzymać średnią liczb. Lista liczb jest więc argumentem wejściowym, średnia jest natomiast tym, co funkcja `mean` zwraca. Spróbujcie:
 ```matlab
 wartosci = [1, 3, 8];
 srednia = mean(wartosci);
