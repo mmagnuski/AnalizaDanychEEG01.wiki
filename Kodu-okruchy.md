@@ -38,10 +38,15 @@ Gdybyśmy jednak chcieli policzyć ERPa dla konkretnego warunku, na konkretnej e
 ##### Po prostu `erpy_daj`
 `erpy_daj` ułatwia życie studenta neurokognitywistyki (innych kierunków też!) pozwalając policzyć erpa wygodnie i rach ciach. Np. aby otrzymać ERPa dla elektrody `E23`, dla warunku `faces_0` piszemy (pamiętaj, że `erpy_daj` musi być dodane do ścieżki matlaba!):
 ```matlab
-erpy = erpy_daj(EEG, 'E23', 'faces_0');
+erp = erpy_daj(EEG, 'E23', 'faces_0');
 ```
 WOW, jakie to proste i fajne! Od teraz ERPy są moją pasją! :hamster: :hammer: :hamburger:  
 Następnie erpy wyświetlamy tak:
 ```matlab
-plot(erpy);
+plot(erp);
 ```
+Zauważcie, że na osi x mamy numer próbki czasowej, a nie czas. Funkcja `plot` nie ma pojęcia o czasie naszych kolejnych próbek! :scream: Możemy jej jednak informacje o wartościach na osi x podać. Wygląda to wtedy tak: `plot(x,y)`, gdzie `x` to informacja o pozycji na osi x, a `y` to pozycja na osi y. W naszym wypadku oś x to czas, oś y natomiast - średnie napięcie. Informacja o czasie jest przechowywana w EEGlabie w `EEG.times`, piszemy więc:
+```matlab
+plot(EEG.times, erp);
+```
+Czad, nie? :smile: 
