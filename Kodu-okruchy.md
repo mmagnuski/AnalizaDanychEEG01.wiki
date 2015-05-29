@@ -61,7 +61,7 @@ plot(EEG.times, erp);
 Czad, nie? :smile: 
 
 ### Widmo nie takie straszne
-1. co i jak w interfejsie
-2. funkcja `pop_spectopo`
+1. co i jak w interfejsie: `plot` :arrow_right: `channel spectra and maps`
+2. `eegh` prawdę Ci powie: funkcja `pop_spectopo`
 3. co nam zwraca `pop_spectopo`
 4. rysujemy widma, kredki każdy ma
