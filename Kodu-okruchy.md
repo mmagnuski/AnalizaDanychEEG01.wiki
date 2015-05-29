@@ -45,9 +45,9 @@ plot(erpy(5,:));
 Gdybyśmy jednak chcieli policzyć ERPa dla konkretnego warunku, na konkretnej elektrodzie - sprawa robi się jeszcze trudniejsza... Tu przychodzi nam z pomocą `erpy_daj`!
 
 ##### Po prostu `erpy_daj`
-`erpy_daj` ułatwia życie studenta neurokognitywistyki (innych kierunków też!) pozwalając policzyć erpa wygodnie i rach ciach. Np. aby otrzymać ERPa dla elektrody `E23`, dla warunku `faces_0` piszemy (pamiętaj, że `erpy_daj` musi być dodane do ścieżki matlaba!):
+`erpy_daj` ułatwia życie studenta neurokognitywistyki (innych kierunków też!) pozwalając policzyć erpa wygodnie i rach ciach. Np. aby otrzymać ERPa dla elektrody `E23`, dla warunku `face_0` piszemy (pamiętaj, że `erpy_daj` musi być dodane do ścieżki matlaba!):
 ```matlab
-erp = erpy_daj(EEG, 'E23', 'faces_0');
+erp = erpy_daj(EEG, 'E23', 'face_0');
 ```
 WOW, jakie to proste i fajne! Od teraz ERPy są moją pasją! :hamster: :hammer: :hamburger:  
 Następnie erpy wyświetlamy tak:
@@ -57,6 +57,21 @@ plot(erp);
 Zauważcie, że na osi x mamy numer próbki czasowej, a nie czas. Funkcja `plot` nie ma pojęcia o czasie naszych kolejnych próbek! :scream: Możemy jej jednak informacje o wartościach na osi x podać. Wygląda to wtedy tak: `plot(x,y)`, gdzie `x` to informacja o pozycji na osi x, a `y` to pozycja na osi y. W naszym wypadku oś x to czas, oś y natomiast - średnie napięcie. Informacja o czasie jest przechowywana w EEGlabie w `EEG.times`, piszemy więc:
 ```matlab
 plot(EEG.times, erp);
+```
+Mamy więc opisany na osi x czas, ale zechcieliśmy na jednym wykresie namalować dwa różne erpy - jeden dla warunku `face_0` a drugi dla warunku `face_180` - oba dla elektrody `E23`. Najpierw policzmy erpy:
+```matlab
+erp_0 = erpy_daj(EEG, 'E23', 'face_0');
+erp_180 = erpy_daj(EEG, 'E23', 'face_180');
+```
+Ok, teraz wyplotujmy je na jednym wykresie, erp dla warunku twarze prosto (0) - na zielono; dla warunku do góry nogami (180) - na czerwono. Najpierw otwórzmy nowe okienko i poprośmy matlaba aby nie nadpisywał tzn. pozwalał na dorysowywanie kolejnych linii (erpów w naszym wypadku) bez usuwania poprzednich:
+```matlab
+figure
+hold on
+```
+Aby wyplotować dane w kolorze używamy komendy `plot(y, c)` lub `plot(x, y, c)` gdzie `c` to tekstowy skrót koloru: `'r'` - czerwony, `'g'` - zielony (itp.). A więc możemy zrobić tak:
+```matlab
+plot(EEG.times, erp_0, 'g');
+plot(EEG.times, erp_180, 'r');
 ```
 Czad, nie? :smile: 
 
