@@ -8,7 +8,7 @@ W ramach projektu każdy z Was musi na danych wykonać następujące kroki:
   - *po bodźcu*  
   i wyrysować oba widma na jednym wykresie (różnymi kolorami).
 
-Projekt rozlicza się w sposób pracy pisemno-graficznej. Wartstwa tekstowa: należy opisać co i jak się zrobiło (oraz dlaczego) dla każdego z wymienionych punktów.
-Punkty oznaczone :boom: należy odpowiednio udokumentować graficznie - dodać screenshoty wyrzuconych (niektórych) epok / komponentów, wkleić screenshoty wykresów z ERPami oraz widmami.
+Projekt rozlicza się za pomocą pracy pisemno-graficznej. Wartstwa tekstowa: należy opisać co i jak się zrobiło (oraz dlaczego) dla każdego z wymienionych punktów.
+Punkty oznaczone :boom: należy odpowiednio udokumentować graficznie - tzn. dodać screenshoty wyrzuconych (niektórych) epok / komponentów, wkleić screenshoty wykresów z ERPami oraz widmami.
 Proszę też aby każdy oprócz dokumentu z opisem i obrazkami przekazał mi również plik tekstowy `ImieNazwisko_wyrzucone_epoki.txt`, w którym będą numery wyrzuconych epok.
 Numery wyrzuconych epok możecie łatwo uzyskać gdy po usunięciu zaznaczonych epok wpiszecie `eegh`.
