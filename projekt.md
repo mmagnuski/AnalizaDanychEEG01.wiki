@@ -1,0 +1,1 @@
+Tutaj zaraz pojawią się dodatkowe informacje na temat projektu.
