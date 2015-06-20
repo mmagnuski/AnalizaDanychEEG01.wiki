@@ -80,3 +80,31 @@ Czad, nie? :smile:
 2. `eegh` prawdę Ci powie: funkcja `pop_spectopo`
 3. co nam zwraca `pop_spectopo`
 4. rysujemy widma, kredki każdy ma
+
+#### *kodem będzie to tak:*  
+Liczymy widmo przed i po:
+```matlab
+widmo_pre = pop_spectopo(EEG, 1, [-500 0], 'EEG', 'plot', 'off');
+[widmo_post, freq] = pop_spectopo(EEG, 1, [0 500], 'EEG', 'plot', 'off');
+```
+Plotujemy:
+```matlab
+elec = 30; % tutaj numer elektrody
+figure; hold on;
+plot (freq, widmo_pre(elec, :), 'g');
+plot (freq, widmo_post(elec, :),'r');
+legend ('przed bodzcem', 'po bodzcu');
+```
+
+Jeżeli chcecie zrobić wykres widma tylko dla jakiegoś zakresu częstotliwości, przyda się:
+```matlab
+% tutaj ustawiamy zakres częstotliwości:
+rng = [0, 75];
+
+% szukamy próbek widma najbliższych zakresowi, jakiego chcemy:
+cnt = @(x) x(1) : x(2);
+freq_rng = cnt( arrayfun(@(x) find(min(abs(freq - x)) == abs(freq - x)), rng) );
+
+% plotujemy widmo tak:
+plot(freq(freq_rng), widmo(elec, freq_rng), 'g');
+```
